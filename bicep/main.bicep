@@ -10,7 +10,7 @@ param adminUsername string = 'Azureuser'
 
 @secure()
 @description('Admin password for all VMs.')
-param adminPassword string = 'Azureuser123!'
+param adminPassword string = 'AzLab#Pass2026!'
 
 @description('VM size for all three VMs.')
 param vmSize string = 'Standard_B1s'

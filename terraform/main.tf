@@ -29,7 +29,7 @@ variable "admin_username" {
 
 variable "admin_password" {
   type      = string
-  default   = "Azureuser123!"
+  default   = "AzLab#Pass2026!"
   sensitive = true
 }
 

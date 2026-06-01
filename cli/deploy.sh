@@ -5,7 +5,7 @@ set -euo pipefail
 LOCATION="westus2"
 RG="ILB-Apache-Lab-RG"
 ADMIN_USER="Azureuser"
-ADMIN_PW="Azureuser123!"
+ADMIN_PW="AzLab#Pass2026!"
 VM_SIZE="Standard_B1s"
 IMAGE="Ubuntu2204"
 
