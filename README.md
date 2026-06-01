@@ -1,4 +1,4 @@
-# ILB with Apache Server
+# Simple ILB with Apache Server
 
 A self-contained Azure lab that demonstrates an **Internal Load Balancer (ILB)** in front of two Apache backend VMs, reached from a client VM in a separate VNet over **VNet peering**. None of the VMs have public IPs — access is via **Azure Serial Console**.
 
