@@ -11,6 +11,7 @@ flowchart LR
         subgraph CS["ClientSubnet — 10.0.1.0/24"]
           Client["ClientVM<br/>Ubuntu 22.04"]
         end
+        NGW1{{"natgw-client<br/>(SNAT egress)"}}
       end
       subgraph VNet2["VNet2 — 10.1.0.0/16"]
         subgraph BS["BackendSubnet — 10.1.1.0/24"]
@@ -18,15 +19,28 @@ flowchart LR
           VM1["VM1 — 10.1.1.4<br/>Apache 'VM1'"]
           VM2["VM2 — 10.1.1.5<br/>Apache 'VM2'"]
         end
+        NGW2{{"natgw-backend<br/>(SNAT egress)"}}
       end
       Client -- "curl :80 / ping" --> ILB
       Client -. "ping (ICMP)" .-> VM1
       Client -. "ping (ICMP)" .-> VM2
       ILB --> VM1
       ILB --> VM2
+      CS -.->|outbound| NGW1
+      BS -.->|outbound| NGW2
+      NGW1 -.-> Internet((Internet))
+      NGW2 -.-> Internet
     end
     VNet1 <== "VNet peering<br/>(both directions)" ==> VNet2
 ```
+
+> ### Why are there NAT Gateways in a "no public IPs" lab?
+>
+> The VMs themselves still have **no public IPs** — they remain reachable only via Serial Console. The NAT Gateways exist solely to give the subnets an explicit **outbound SNAT path to the internet** so the cloud-init step on each VM can `apt install apache2` and pull package updates.
+>
+> Why this is required: Azure retired **default outbound access** for new VMs on **September 30, 2025** ([announcement](https://azure.microsoft.com/en-us/updates?id=default-outbound-access-for-vms-in-azure-will-be-retired-transition-to-a-new-method-of-internet-access)). After that date, a VM with no public IP that isn't part of a Standard LB **outbound rule** or a NAT Gateway has **no internet egress** — `apt`, `curl`, image pulls, etc. all fail. Because this lab uses an **Internal** Standard LB, outbound rules aren't an option (those require a public-facing frontend), so **NAT Gateway is the correct way to provide SNAT** for the backend subnet. The client-subnet NAT Gateway is included for symmetry / future-proofing; if you don't need outbound from the client subnet you can safely remove it.
+>
+> Cost note: NAT Gateway is roughly $0.045/hr per gateway + data processed; for a short-lived lab this is negligible, but remember to run the cleanup script when you're done.
 
 | Resource                 | Value                                  |
 | ------------------------ | -------------------------------------- |
@@ -45,6 +59,7 @@ flowchart LR
 ## What gets deployed
 
 * 1 resource group, 2 VNets + peering (both directions)
+* 2 NAT Gateways (one per subnet) — **provide outbound SNAT** so cloud-init can install Apache. Required because Azure retired default outbound access on 2025-09-30 and an Internal LB cannot provide outbound rules. See the call-out above the topology diagram for details.
 * 2 NSGs:
   * **ClientNSG** on the client subnet (defaults)
   * **BackendNSG** on the backend subnet — explicit **inbound TCP 80** and **inbound ICMP** from `10.0.0.0/16`, plus `AzureLoadBalancer` probe traffic
