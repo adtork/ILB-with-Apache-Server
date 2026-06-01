@@ -51,10 +51,10 @@ flowchart LR
 | ILB Frontend IP          | `10.1.1.10` (Standard SKU, internal)   |
 | Backend VMs              | `VM1`, `VM2` (Ubuntu 22.04 + Apache)   |
 | Health Probe / LB rule   | TCP 80                                 |
-| Admin username           | `Azureuser`                            |
+| Admin username           | `azureuser`                            |
 | Admin password           | `AzLab#Pass2026!`                      |
 | Public IPs               | **None** — Serial Console only         |
-| VM size                  | `Standard_B1s`                         |
+| VM size                  | `Standard_B2als_v2`                    |
 
 ## What gets deployed
 
@@ -111,7 +111,7 @@ terraform apply -auto-approve
 
 After the deployment finishes:
 
-1. Open the Azure portal → `ClientVM` → **Serial console**, log in with `Azureuser` / `AzLab#Pass2026!`.
+1. Open the Azure portal → `ClientVM` → **Serial console**, log in with `azureuser` / `AzLab#Pass2026!`.
 3. Curl the ILB several times and confirm responses come back from **both** VM1 and VM2 (Azure LB uses 5-tuple hash distribution, not strict round-robin — so you may see runs of the same VM before it switches, but over many requests you'll hit both):
 
    ```bash

@@ -24,7 +24,7 @@ variable "resource_group_name" {
 
 variable "admin_username" {
   type    = string
-  default = "Azureuser"
+  default = "azureuser"
 }
 
 variable "admin_password" {
@@ -35,7 +35,7 @@ variable "admin_password" {
 
 variable "vm_size" {
   type    = string
-  default = "Standard_B1s"
+  default = "Standard_B2als_v2"
 }
 
 resource "azurerm_resource_group" "rg" {

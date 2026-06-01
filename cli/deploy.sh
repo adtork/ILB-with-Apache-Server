@@ -4,9 +4,9 @@ set -euo pipefail
 
 LOCATION="westus2"
 RG="ILB-Apache-Lab-RG"
-ADMIN_USER="Azureuser"
+ADMIN_USER="azureuser"
 ADMIN_PW="AzLab#Pass2026!"
-VM_SIZE="Standard_B1s"
+VM_SIZE="Standard_B2als_v2"
 IMAGE="Ubuntu2204"
 
 VNET1="vnet1-client"
@@ -52,16 +52,20 @@ az network public-ip create -g "$RG" -n nat-pip-backend -l "$LOCATION" --sku Sta
 az network nat gateway create -g "$RG" -n natgw-client  -l "$LOCATION" --public-ip-addresses nat-pip-client  --idle-timeout 10 -o none
 az network nat gateway create -g "$RG" -n natgw-backend -l "$LOCATION" --public-ip-addresses nat-pip-backend --idle-timeout 10 -o none
 
-echo "==> Creating VNets and subnets (with NAT Gateways attached)"
+echo "==> Creating VNets and subnets"
 az network vnet create -g "$RG" -n "$VNET1" -l "$LOCATION" \
   --address-prefixes 10.0.0.0/16 \
   --subnet-name "$SUBNET1" --subnet-prefixes 10.0.1.0/24 \
-  --nsg "$CLIENT_NSG" --nat-gateway natgw-client -o none
+  --nsg "$CLIENT_NSG" -o none
 
 az network vnet create -g "$RG" -n "$VNET2" -l "$LOCATION" \
   --address-prefixes 10.1.0.0/16 \
   --subnet-name "$SUBNET2" --subnet-prefixes 10.1.1.0/24 \
-  --nsg "$BACKEND_NSG" --nat-gateway natgw-backend -o none
+  --nsg "$BACKEND_NSG" -o none
+
+echo "==> Attaching NAT Gateways to subnets"
+az network vnet subnet update -g "$RG" --vnet-name "$VNET1" -n "$SUBNET1" --nat-gateway natgw-client  -o none
+az network vnet subnet update -g "$RG" --vnet-name "$VNET2" -n "$SUBNET2" --nat-gateway natgw-backend -o none
 
 echo "==> Peering VNets in both directions"
 V1ID=$(az network vnet show -g "$RG" -n "$VNET1" --query id -o tsv)

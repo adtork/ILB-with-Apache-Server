@@ -6,14 +6,14 @@ targetScope = 'resourceGroup'
 param location string = 'westus2'
 
 @description('Admin username for all VMs.')
-param adminUsername string = 'Azureuser'
+param adminUsername string = 'azureuser'
 
 @secure()
 @description('Admin password for all VMs.')
 param adminPassword string = 'AzLab#Pass2026!'
 
 @description('VM size for all three VMs.')
-param vmSize string = 'Standard_B1s'
+param vmSize string = 'Standard_B2als_v2'
 
 var vnet1Name      = 'vnet1-client'
 var vnet2Name      = 'vnet2-backend'

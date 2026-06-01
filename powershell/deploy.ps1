@@ -4,9 +4,9 @@
 param(
     [string]$Location          = 'westus2',
     [string]$ResourceGroupName = 'ILB-Apache-Lab-RG',
-    [string]$AdminUsername     = 'Azureuser',
+    [string]$AdminUsername     = 'azureuser',
     [string]$AdminPassword     = 'AzLab#Pass2026!',
-    [string]$VmSize            = 'Standard_B1s'
+    [string]$VmSize            = 'Standard_B2als_v2'
 )
 
 $ErrorActionPreference = 'Stop'
