@@ -1,0 +1,18 @@
+#cloud-config
+package_update: true
+package_upgrade: false
+packages:
+  - apache2
+write_files:
+  - path: /var/www/html/index.html
+    permissions: '0644'
+    content: |
+      <html><head><title>VM1</title></head>
+      <body style="font-family:sans-serif;text-align:center;">
+      <h1>VM1</h1>
+      <p>Hello from backend VM1 behind the Internal Load Balancer.</p>
+      </body></html>
+runcmd:
+  - rm -f /var/www/html/index.html.dpkg-dist
+  - systemctl enable apache2
+  - systemctl restart apache2

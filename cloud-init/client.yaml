@@ -1,0 +1,5 @@
+#cloud-config
+# Client VM cloud-init: kept minimal because curl and ping are pre-installed on
+# Ubuntu Server 22.04, and the client subnet's outbound path is via NAT Gateway.
+runcmd:
+  - echo "Client ready - use: curl http://10.1.1.10/  and  ping 10.1.1.4 / 10.1.1.5"

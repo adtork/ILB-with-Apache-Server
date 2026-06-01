@@ -1,0 +1,12 @@
+# Local
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+crash.log
+
+# Editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
